@@ -1,0 +1,38 @@
+Trabalho de Linguagens de Programação
+
+Programação lógica (SWI-Prolog)
+
+Na raiz do repositório, abra o console com o comando swipl.
+No prompt ?-, digite a consulta abaixo e pressione Enter. O resultado
+esperado ao carregar os arquivos é true.
+
+?- consult(['logico/questao1.pl', 'logico/questao2.pl', 'logico/questao3.pl']).
+
+Questão 1 — Ligações entre estações
+?- ligada(estacao2, estacao1).                 % true
+?- existe_caminho(estacao1, estacao4).          % true
+?- menor_vizinhanca(Estacoes, X).
+   Estacoes = [estacao1, estacao2, estacao3, estacao4, estacao5], X = estacao5.
+
+Com Estacoes livre, menor_vizinhanca/2 usa todas as estações. Para
+restringir a consulta a algumas estações, passe uma lista. O grau é o
+número de ligações diretas de cada estação no grafo.
+
+?- menor_vizinhanca([estacao1, estacao4], X).
+   X = estacao1 na primeira resposta e X = estacao4 na segunda.
+
+Em caso de empate, digite ponto e vírgula para ver a próxima resposta.
+
+Questão 2 — Operações sobre listas
+?- adiciona_fim(c, [a,b], R).                  % R = [a,b,c]
+?- remove_todos(a, [a,b,a,c], R).              % R = [b,c]
+?- inverte_lista([a,b,c], R).                  % R = [c,b,a]
+?- conta_ocorrencias(a, [a,b,a], N).            % N = 2
+?- ultimo(X, [a,b,c]).                         % X = c
+
+Questão 3 — Família Almeida
+Use nomes em minúsculas e sem acento nas consultas.
+?- primo(felipe, helena).                      % true
+?- avou(rafael, miguel).                        % true
+?- avo(juliana, miguel).                        % true
+?- descendente(miguel, antonio).                % true
